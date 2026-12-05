@@ -158,11 +158,13 @@ int main(int argc, char* argv[]) {
 
     // Why does this iterate the [] instead of the line if one line input???
     while (f >> line) {
+        // add three times so can get multiple same button presses to the brute-force
         buttons.push_back(line.substr(1, line.size()-2));
         buttons.push_back(line.substr(1, line.size()-2));
         buttons.push_back(line.substr(1, line.size()-2));
     }
     
+    // bruteforce all 3 button combinations
     int a;
     int b;
     set<int> unique_numbers = {0};
