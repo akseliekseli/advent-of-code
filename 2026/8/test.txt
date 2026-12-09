@@ -1,0 +1,19 @@
+ccae
+
+6 pitkä 
+
+Step 1:
+abcde
+^    v
+abcdea
+
+Step 2:     n=7, seq_len=2, 
+abcdeacb
+
+Step 3:     n=11, seq_len=3, i=4
+abcdeacbedc
+
+Step 4:     n=15, seq_len=4, i=10, diff=1
+
+abcdeacbedccaed
+
