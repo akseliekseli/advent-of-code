@@ -61,6 +61,7 @@ long long int compute_row(vector<string>& str, long long int acc){
 using Range = pair<long long int, long long int>;
 
 void backtrack_addition(vector<string>& str, vector<Range>& new_ranges, Range val){
+    // Backtrack the addition loop. 
     long long int b;
     long long int lower, upper;
     if (str[4] == "acc") {
@@ -109,14 +110,20 @@ vector<Range> backtrack(vector<string>& str, vector<Range> valids){
         backtrack_addition(str, new_ranges, val);
     }
 
+    // Sort ranges
     sort(new_ranges.begin(), new_ranges.end());
-    cout << new_ranges.size() << endl;
-    std::vector<Range> output;
+
+    // Merge ranges: for just solo values we get {val, val}, for ranges
+    // {first, last}
+    vector<Range> output;
     for (const auto& curr : new_ranges) {
-        if (output.empty() || curr.first > output.back().second) {
+        // check if completely new range (+1 so that we can merge {1, 3}, {4 6} -> {1, 6})
+        // in the else block
+        if (output.empty() || curr.first > output.back().second + 1){
             output.push_back(curr);
         } else {
-            output.back().second = std::max(output.back().second, curr.second);
+            // update the last range of the vector if curr is larger
+            output.back().second = max(output.back().second, curr.second);
         }
     }
     cout << output.size() << endl;
@@ -139,11 +146,10 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    // Silver
+    // PERF:  Silver
     string line;
     long long int silver_count = 2026;
-    // GOld
-    long long int gold_count = 0;
+    
 
     vector<string> line_vec;
     // read data
@@ -154,6 +160,8 @@ int main(int argc, char* argv[]) {
         silver_count = compute_row(line_vec, silver_count);
     }
     
+    // PERF:  GOld
+    long long int gold_count = 0;
     long long int target = 2026;
     int total_steps = lines.size(); 
     int completed = 1;
@@ -161,32 +169,25 @@ int main(int argc, char* argv[]) {
     for (auto it = lines.rbegin(); it != lines.rend(); ++it){
         line_vec = split_string(*it);
         valid_locations = backtrack(line_vec, valid_locations);
-        /*
-        cout << '\n' << *it << '\n';
-        for (auto val : valid_locations){
-            cout << val << " ";
-        }
-        cout << endl;
-        */
+        
         cout << "Completed: " << completed << " / " << total_steps << endl;
         completed++;
     }
+    /*
     cout << "VAL localtions: ";
     for (auto val : valid_locations){
         cout << val.first << " " << val.second << " ";
     }
+    */
     cout << endl;
-    long long int temp;
-    for (auto val : valid_locations){
 
-        for (long long int ii = val.first; ii<=val.second; ii++){
-            temp = ii;
-            for (auto it = lines.begin(); it != lines.end(); ++it){
-                line_vec = split_string(*it);
-                temp = compute_row(line_vec, temp);
-            }
-            if (temp == target) {gold_count++;}
+    // Compute the result
+    for (auto val : valid_locations){
+        if (val.first == val.second){gold_count++;}
+        else {
+            gold_count += val.second - val.first +1;
         }
+        
     }
 
     //cout << "Correct: " << min << '\n';
