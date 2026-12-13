@@ -1,5 +1,15 @@
 /*
 
+First start with python and its eval() function -> was able to read
+the lines and perform computations automatically.
+
+For gold, i implemented the silver also in C++ and then 
+did backtracking the computations starting from target and keeping
+track of the different ranges where the values need to be. 
+These are sorted and merged after every row. 
+
+Fun brain teaser when thinking how the limits affect the 
+values in backtracking.
 
  */ 
 
